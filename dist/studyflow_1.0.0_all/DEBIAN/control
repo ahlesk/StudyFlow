@@ -1,0 +1,13 @@
+Package: studyflow
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: all
+Installed-Size: 184
+Depends: python3, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1
+Maintainer: StudyFlow <noreply@studyflow.local>
+Description: Timer de estudos com sistema de recompensa em atividades de lazer
+ StudyFlow e um cronometro de estudo progressivo: o tempo estudado vira
+ saldo que voce distribui entre atividades de lazer (jogos, series, redes
+ sociais ou outras que voce criar) e depois consome quando usa esse tempo.
+ Inclui historico completo de sessoes.

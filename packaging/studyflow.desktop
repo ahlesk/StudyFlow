@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=StudyFlow
+GenericName=Timer de Estudos
+Comment=Controle seu tempo de estudo e troque por tempo de lazer
+Exec=/usr/bin/studyflow
+Icon=studyflow
+Terminal=false
+Categories=Utility;Education;
+StartupNotify=true
+StartupWMClass=studyflow

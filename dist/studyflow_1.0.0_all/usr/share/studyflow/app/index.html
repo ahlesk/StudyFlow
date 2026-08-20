@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>StudyFlow</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-logo">S</span>
+    <span class="brand-name">StudyFlow</span>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-view="timer">Timer</button>
+    <button class="tab-btn" data-view="history">Histórico</button>
+  </nav>
+</header>
+
+<main class="layout">
+
+  <!-- ===================== TIMER VIEW ===================== -->
+  <section id="view-timer" class="view timer-view">
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">HOJE</div>
+        <div class="stat-value accent" id="stat-today">0m</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">SALDO</div>
+        <div class="stat-value" id="stat-pool">0m</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">SESSÕES</div>
+        <div class="stat-value" id="stat-sessions">0</div>
+      </div>
+    </div>
+
+    <div class="ring-wrap">
+      <svg class="ring-svg" viewBox="0 0 260 260">
+        <circle class="ring-track" cx="130" cy="130" r="118"></circle>
+        <circle class="ring-progress" id="ring-progress" cx="130" cy="130" r="118"></circle>
+      </svg>
+      <div class="ring-center">
+        <div class="digits" id="digits">
+          <span class="digit-group" id="d-h">00</span>
+          <span class="digit-colon">:</span>
+          <span class="digit-group" id="d-m">00</span>
+          <span class="digit-colon">:</span>
+          <span class="digit-group" id="d-s">00</span>
+        </div>
+        <div class="status-label" id="status-label">PRONTO</div>
+      </div>
+    </div>
+
+    <div class="session-name-wrap">
+      <input id="session-name" class="session-name-input" type="text" placeholder="Sessão de estudo" maxlength="60" />
+      <div class="session-name-rule"></div>
+    </div>
+
+    <div class="timer-controls">
+      <button id="btn-start" class="btn btn-primary">Iniciar</button>
+      <button id="btn-pause" class="btn btn-secondary hidden">Pausar</button>
+      <button id="btn-resume" class="btn btn-primary hidden">Continuar</button>
+      <button id="btn-save" class="btn btn-save hidden">Salvar</button>
+      <button id="btn-reset" class="btn btn-ghost hidden">Resetar</button>
+    </div>
+
+  </section>
+
+  <!-- ===================== HISTORY VIEW ===================== -->
+  <section id="view-history" class="view history-view hidden">
+    <div class="history-header">
+      <h2>Histórico de sessões</h2>
+      <div class="history-total">
+        <span class="history-total-label">TOTAL ESTUDADO</span>
+        <span class="history-total-value" id="history-total-value">0h 0m</span>
+      </div>
+    </div>
+    <div class="history-list" id="history-list">
+      <div class="empty-state" id="history-empty">Nenhuma sessão salva ainda.</div>
+    </div>
+  </section>
+
+  <!-- ===================== SIDEBAR: ACTIVITIES ===================== -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div>
+        <h2>Atividades</h2>
+        <p class="sidebar-sub">Tempo ganho para lazer</p>
+      </div>
+      <button id="btn-add-activity" class="icon-btn" title="Adicionar atividade">+</button>
+    </div>
+
+    <div class="activity-list" id="activity-list"></div>
+
+    <div class="sidebar-footer">
+      <span class="saldo-total-label">SALDO TOTAL</span>
+      <span class="saldo-total-value" id="saldo-total-value">+00:00:00</span>
+    </div>
+  </aside>
+
+</main>
+
+<!-- ===================== MODALS ===================== -->
+<div class="modal-overlay hidden" id="modal-overlay">
+
+  <div class="modal" id="modal-earn">
+    <h3>Ganhar tempo</h3>
+    <p class="modal-sub" id="modal-earn-activity-name"></p>
+    <p class="modal-hint">Saldo de estudo disponível: <strong id="modal-earn-pool">0m</strong></p>
+    <label class="modal-label">Minutos a distribuir</label>
+    <input type="number" id="modal-earn-input" min="1" step="1" class="modal-input" />
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-modal>Cancelar</button>
+      <button class="btn btn-primary" id="modal-earn-confirm">Confirmar</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-use">
+    <h3>Usar tempo</h3>
+    <p class="modal-sub" id="modal-use-activity-name"></p>
+    <p class="modal-hint">Tempo disponível: <strong id="modal-use-balance">0m</strong></p>
+    <label class="modal-label">Minutos usados</label>
+    <input type="number" id="modal-use-input" min="1" step="1" class="modal-input" />
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-modal>Cancelar</button>
+      <button class="btn btn-primary" id="modal-use-confirm">Confirmar</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-add-activity">
+    <h3>Nova atividade</h3>
+    <label class="modal-label">Nome</label>
+    <input type="text" id="modal-add-name" class="modal-input" maxlength="30" placeholder="Ex: Leitura" />
+    <label class="modal-label">Emoji</label>
+    <input type="text" id="modal-add-emoji" class="modal-input emoji-input" maxlength="4" placeholder="🎯" />
+    <div class="emoji-grid" id="emoji-grid"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-modal>Cancelar</button>
+      <button class="btn btn-primary" id="modal-add-confirm">Adicionar</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-confirm-delete">
+    <h3>Remover atividade</h3>
+    <p class="modal-sub" id="modal-delete-activity-name"></p>
+    <p class="modal-hint">O saldo desta atividade será perdido.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-modal>Cancelar</button>
+      <button class="btn btn-danger" id="modal-delete-confirm">Remover</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
